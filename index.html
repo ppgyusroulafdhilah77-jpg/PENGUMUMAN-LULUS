@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan Resmi - MIS AN-NUR GIRIREJO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+        .effect-element {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+        @keyframes rain {
+            0% { transform: translateY(-20px); opacity: 1; }
+            100% { transform: translateY(300px); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <header class="sticky top-0 z-50 bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 text-white shadow-md">
+        <div class="h-8 w-full bg-transparent"></div>
+        <div class="container mx-auto px-4 pb-5 pt-1 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
+            <img src="https://iili.io/C30tEf2.md.png" alt="Logo MIS AN-NUR GIRIREJO" class="h-20 w-auto object-contain drop-shadow-md">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">PENGUMUMAN KELULUSAN</h1>
+                <p class="text-lg sm:text-xl font-medium text-blue-100">MIS AN-NUR GIRIREJO</p>
+                <p class="text-sm text-cyan-100 font-light">Tahun Pelajaran 2025/2026</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-10 max-w-3xl">
+        <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-10 border border-slate-100">
+            
+            <div id="search-section">
+                <div class="bg-blue-50 border border-blue-200 text-blue-800 rounded-xl p-4 text-center font-semibold mb-8 animate-bounce">
+                    📢 Pengumuman Kelulusan Resmi Telah Dibuka!
+                </div>
+                
+                <div class="space-y-4 max-w-md mx-auto">
+                    <div>
+                        <label for="student-name" class="block text-sm font-medium text-slate-700 mb-2">Masukkan Nama Lengkap Siswa:</label>
+                        <input type="text" id="student-name" placeholder="CONTOH: MUHAMMAD IQBAL AL GHIFARY" 
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition uppercase text-center font-medium tracking-wide">
+                    </div>
+                    <button type="button" id="btn-cek"
+                        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-blue-200 transition transform hover:-translate-y-0.5 active:translate-y-0">
+                        Cek Status Kelulusan
+                    </button>
+                </div>
+            </div>
+
+            <div id="result-section" class="mt-10 hidden border-t border-slate-100 pt-8 relative overflow-hidden min-h-[250px] rounded-xl">
+                </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm border-t border-slate-800">
+        <p>&copy; 2026 <span class="font-semibold text-slate-300">MIS AN-NUR GIRIREJO</span>. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const studentData = [
+            { nama: "MUHAMMAD IQBAL AL GHIFARY", nisn: "3135933892", lulus: true },
+            { nama: "MOHAMAD ALWI SHOLAHUDDIN", nisn: "3130762103", lulus: true },
+            { nama: "HABIBATU ANGJELA BARIK", nisn: "3133154891", lulus: true },
+            { nama: "MOHAMMAD WEIDHA TRIATMA MULIA", nisn: "3130727857", lulus: true },
+            { nama: "MUCHAMMAD RASYAD AL AZHAR", nisn: "3149232223", lulus: true },
+            { nama: "AULIYA FATIMATUZ ZAHRA", nisn: "3130954778", lulus: true },
+            { nama: "FANINA ARMETA PUTRI", nisn: "0121934925", lulus: true },
+            { nama: "ALIFA DZATIL IZZA", nisn: "0148782057", lulus: true },
+            { nama: "FAUZIYAH ZAIDA HILYATUR RAHMAH", nisn: "3131874320", lulus: true },
+            { nama: "ANDIKA NURIYAN SAPUTRA", nisn: "3135643526", lulus: true },
+            { nama: "MUHAMAD ANDIVA ERLANGGA", nisn: "3128583119", lulus: true },
+            { nama: "AHMAD ARSYAD RIFA'I", nisn: "3131502927", lulus: true },
+            { nama: "WISNU ADITYA WARDANA", nisn: "0139015207", lulus: true },
+            { nama: "AFAN LOU PRAYIYING PUTRI", nisn: "3136715125", lulus: true },
+            { nama: "AINUN SINTA RAHMAWATI", nisn: "0135121493", lulus: true },
+            { nama: "ANNISA FITIYA RIZKY MAULIDA", nisn: "0142592643", lulus: true },
+            { nama: "NIHAYATUL WAFIROH", nisn: "0136686027", lulus: true },
+            { nama: "DIDIBBIYAH AIDIST", nisn: "3135981949", lulus: true },
+            { nama: "MUHAMMAD ANDRE AJI MAULANA", nisn: "3134834613", lulus: true },
+            { nama: "ZAKHWARIL ULA", nisn: "0146342832", lulus: true },
+            { nama: "MUHAMMAD RAFAEL ALDIANTO", nisn: "3138455247", lulus: true },
+            { nama: "HERVIANSYAH NUR ELFARISKI", nisn: "0146827087", lulus: true },
+            { nama: "HIDE AKBAR FIRDAUS ZAM-ZAM", nisn: "3137295515", lulus: true },
+            { nama: "SEPTIAN ADI PRASETYO", nisn: "3132684335", lulus: true },
+            { nama: "MUHAMMAD MUZAKKI", nisn: "3139838184", lulus: true },
+            { nama: "IMROATUL MUNA ASYIFA", nisn: "3132659001", lulus: true }
+        ];
+
+        const resultSection = document.getElementById("result-section");
+        let activeIntervals = [];
+
+        function clearAnimations() {
+            activeIntervals.forEach(clearInterval);
+            activeIntervals = [];
+            document.querySelectorAll('.effect-element').forEach(f => f.remove());
+        }
+
+        function createFireworks(container) {
+            const colors = ['#facc15', '#60a5fa', '#34d399', '#f472b6', '#a78bfa'];
+            const interval = setInterval(() => {
+                const originX = Math.random() * 100;
+                const originY = Math.random() * 100;
+                for(let i=0; i<20; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'effect-element';
+                    p.style.left = originX + '%'; p.style.top = originY + '%';
+                    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    p.style.animation = 'explode 1.5s ease-out infinite';
+                    const angle = Math.random() * Math.PI * 2; const velocity = Math.random() * 80 + 40;
+                    p.style.setProperty('--x', Math.cos(angle) * velocity + 'px');
+                    p.style.setProperty('--y', Math.sin(angle) * velocity + 'px');
+                    container.appendChild(p);
+                    setTimeout(() => p.remove(), 1500);
+                }
+            }, 800);
+            activeIntervals.push(interval);
+        }
+
+        // PROSES CEK (VERSI ANTI SPASI DAN HURUF BESAR KECIL)
+        document.getElementById("btn-cek").addEventListener("click", function() {
+            clearAnimations();
+            
+            // Mengambil input, menghapus spasi di awal/akhir, menyamakan spasi ganda menjadi spasi tunggal
+            const inputName = document.getElementById("student-name").value.trim().replace(/\s+/g, ' ').toUpperCase();
+
+            if (inputName === "") {
+                alert("Silakan masukkan nama siswa terlebih dahulu!");
+                return;
+            }
+
+            // Pencarian data siswa secara presisi
+            const student = studentData.find(s => s.nama.trim().replace(/\s+/g, ' ').toUpperCase() === inputName);
+            
+            // Munculkan kontainer hasil
+            resultSection.classList.remove("hidden");
+            
+            if (student) {
+                // KARTU LULUS
+                resultSection.innerHTML = `
+                    <div class="p-6 sm:p-8 bg-gradient-to-br from-green-50 to-emerald-100 border-4 border-green-500 rounded-xl shadow-inner text-center">
+                        <div class="text-5xl mb-3">⭐🏆⭐</div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-green-700 tracking-wide mb-2">SURAT KETERANGAN LULUS</h2>
+                        <p class="text-[10px] sm:text-xs text-green-600 tracking-widest font-mono uppercase mb-6">No: MIS-AN/SKL/${student.nisn}/2026</p>
+                        
+                        <p class="text-slate-600 text-sm italic">Diberitahukan kepada siswa:</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 my-2">${student.nama}</h3>
+                        <p class="text-slate-700 text-sm font-medium mb-6">NISN: <span class="bg-white px-2 py-0.5 rounded border border-green-200">${student.nisn}</span></p>
+                        
+                        <div class="inline-block bg-green-600 text-white font-black px-12 py-3 rounded-xl text-xl shadow-md tracking-widest animate-pulse">
+                            LULUS
+                        </div>
+                    </div>
+                `;
+                createFireworks(resultSection);
+            } else {
+                // JIKA NAMA TIDAK DIKENALI
+                resultSection.innerHTML = `
+                    <div class="p-6 bg-amber-50 border border-amber-300 rounded-xl text-center text-amber-800">
+                        <h4 class="font-bold text-lg mb-1">Nama Siswa Tidak Ditemukan</h4>
+                        <p class="text-sm font-light">Pastikan penulisan nama lengkap sudah benar sesuai data raport sekolah.</p>
+                    </div>
+                `;
+            }
+
+            // Otomatis geser layar ke arah kartu pengumuman agar wali murid langsung melihatnya
+            setTimeout(() => {
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
